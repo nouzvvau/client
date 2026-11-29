@@ -185,7 +185,7 @@ return [
         'description' => 'Kenali pembina, pelatih, admin, dan asisten yang menemani setiap latihan di Sanggar Seni Cakra Aji.',
         // Key yang sudah ada tetap dipertahankan
 
-        'mentor_label' => 'Pembina',
+        'mentor_label' => 'Pemilik',
         'nickname_label' => 'AKRAB DISAPA',
         'expertise_label' => 'KEAHLIAN',
         'expertise_composer' => 'Pelinting Bunyi (Komposer)',
@@ -578,7 +578,8 @@ return [
         'lead' => 'Daftar murid Cakra Aji yang aktif berlatih. Demi kenyamanan, hanya nama dan program yang ditampilkan.',
         'search_placeholder' => 'Ketik nama panggilan',
         'search_aria' => 'Cari nama panggilan murid',
-        'badge' => 'Daftar murid aktif · :count orang',
+        'empty_class' => 'Belum ada murid di kelas ini.',
+        'unassigned' => 'Belum ditentukan',
         'empty_search' => 'Murid ":name" tidak ditemukan.',
         'empty' => 'Belum ada murid yang aktif berlatih.',
         'not_enrolled' => 'Belum mengikuti program',

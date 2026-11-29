@@ -103,7 +103,7 @@
                         </dl>
 
                         <div class="location-actions">
-                            <a class="btn btn--outline-brown" href="#kontak">
+                            <a class="btn btn--outline-brown" href="{{ route('kontak') }}">
                                 {{ __('ui.common.ask_location') }}
                             </a>
                         </div>

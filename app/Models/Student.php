@@ -9,7 +9,11 @@ use Illuminate\Database\Eloquent\Model;
 class Student extends Model
 {
     public const STATUS_ACTIVE = 'active';
+
     public const STATUS_INACTIVE = 'inactive';
+
+    public const STATUS_LEAVE = 'cuti';
+
     public const STATUS_NONE = 'none';
 
     /**
@@ -18,11 +22,16 @@ class Student extends Model
     public const STATUSES = [
         self::STATUS_ACTIVE,
         self::STATUS_INACTIVE,
+        self::STATUS_LEAVE,
         self::STATUS_NONE,
     ];
 
+    /**
+     * Urutan kelas pada halaman daftar murid dan pilihan admin.
+     *
+     * @var list<string>
+     */
     public const CLASSES = [
-        'Karawitan Mahir',
         'Karawitan Dasar Tingkat I (A)',
         'Karawitan Dasar Tingkat I (B)',
         'Karawitan Dasar Tingkat II (A)',
@@ -30,6 +39,7 @@ class Student extends Model
         'Karawitan Dasar Tingkat II (C)',
         'Karawitan Madya I',
         'Karawitan Madya II',
+        'Karawitan Mahir',
     ];
 
     public $timestamps = false;
@@ -83,6 +93,7 @@ class Student extends Model
     {
         return match ($this->status) {
             self::STATUS_INACTIVE => 'Nonaktif',
+            self::STATUS_LEAVE => 'Cuti',
             self::STATUS_NONE => 'Tidak ada',
             default => 'Aktif',
         };
@@ -92,6 +103,7 @@ class Student extends Model
     {
         return match ($this->status) {
             self::STATUS_INACTIVE => 'rejected',
+            self::STATUS_LEAVE => 'pending',
             self::STATUS_NONE => 'secondary',
             default => 'accepted',
         };
@@ -105,6 +117,7 @@ class Student extends Model
         return [
             self::STATUS_ACTIVE => 'Aktif',
             self::STATUS_INACTIVE => 'Nonaktif',
+            self::STATUS_LEAVE => 'Cuti',
         ];
     }
 

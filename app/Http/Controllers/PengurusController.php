@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use Illuminate\View\View;
@@ -27,7 +28,7 @@ class PengurusController extends Controller
                 'tipe' => 'coach',
                 'inisial' => 'AF',
                 'warna' => 'kuning',
-                'foto' => null,
+                'foto' => 'assets/images/pengurus/anwar.jpeg',
             ],
             [
                 'nama' => 'Imas Ayu Kharisma Putri',

@@ -185,7 +185,7 @@ return [
         'description' => 'Meet the advisor, coaches, admin, and assistants who accompany every practice at Sanggar Seni Cakra Aji.',
         // Key yang sudah ada tetap dipertahankan
 
-        'mentor_label' => 'Advisor',
+        'mentor_label' => 'Owner',
         'nickname_label' => 'ALSO KNOWN AS',
         'expertise_label' => 'AREAS OF EXPERTISE',
         'expertise_composer' => 'Sound Composer',
@@ -578,7 +578,8 @@ return [
         'lead' => 'The list of active Cakra Aji students. For privacy, only names and programs are shown.',
         'search_placeholder' => 'Type a nickname',
         'search_aria' => 'Search student nickname',
-        'badge' => 'Active students · :count people',
+        'empty_class' => 'No students in this class yet.',
+        'unassigned' => 'Not assigned',
         'empty_search' => 'Student ":name" was not found.',
         'empty' => 'No active students yet.',
         'not_enrolled' => 'Not enrolled in a program yet',

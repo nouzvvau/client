@@ -91,6 +91,28 @@ class AdminStudentManagementTest extends TestCase
         ]);
     }
 
+    public function test_admin_class_options_use_current_madya_names(): void
+    {
+        $student = Student::create([
+            'name' => 'Murid Madya',
+            'class' => 'Karawitan Madya I',
+        ]);
+
+        $this->get(route('admin.nama-murid'))
+            ->assertOk()
+            ->assertSee('Karawitan Madya I')
+            ->assertSee('Karawitan Madya II')
+            ->assertDontSee('Karawitan Madya Tingkat 1')
+            ->assertDontSee('Karawitan Madya Tingkat 2');
+
+        $this->get(route('admin.nama-murid.edit', $student))
+            ->assertOk()
+            ->assertSee('Karawitan Madya I')
+            ->assertSee('Karawitan Madya II')
+            ->assertDontSee('Karawitan Madya Tingkat 1')
+            ->assertDontSee('Karawitan Madya Tingkat 2');
+    }
+
     public function test_dashboard_renders_real_student_and_program_counts(): void
     {
         Student::create([

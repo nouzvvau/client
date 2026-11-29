@@ -23,7 +23,7 @@ class PublicPagesTest extends TestCase
 
         $this->get('/')->assertOk();
         $this->get(route('program'))->assertOk()->assertSee('Ruang Edukasi');
-        $this->get(route('galeri'))->assertOk()->assertSee('Dokumentasi latihan gamelan');
+        $this->get(route('galeri'))->assertOk()->assertSee('Momen di ruang latihan');
         $this->get(route('lokasi'))->assertOk()->assertSee('Sanggar Cakra Aji Beji');
         $this->get(route('kontak'))->assertOk()->assertSee('Pengurus Sanggar');
         $this->get(route('pengurus'))->assertOk()->assertSee('Yuli Wildan Santoso, S.Sn.');
@@ -45,7 +45,10 @@ class PublicPagesTest extends TestCase
 
         $this->get(route('program'))
             ->assertOk()
-            ->assertSee('Kreteg')
+            ->assertSee('Kreteg');
+
+        $this->get(route('program.detail', ['slug' => 'kreteg']))
+            ->assertOk()
             ->assertSee('Program kidung dan olah vokal untuk anak.');
     }
 
@@ -69,22 +72,19 @@ class PublicPagesTest extends TestCase
         $this->assertDatabaseCount('students', 0);
     }
 
-    public function test_murid_page_paginates_public_students(): void
+    public function test_murid_page_lists_all_public_students_by_class(): void
     {
         for ($i = 1; $i <= 15; $i++) {
             Student::create([
                 'name' => str_pad((string) $i, 2, '0', STR_PAD_LEFT).' Murid',
-                'class' => 'Tari',
+                'class' => Student::CLASSES[0],
             ]);
         }
 
         $this->get(route('murid.index'))
             ->assertOk()
-            ->assertSee('Selanjutnya');
-
-        $this->get(route('murid.index', ['page' => 2]))
-            ->assertOk()
-            ->assertSee('Murid');
+            ->assertSee('01 Murid')
+            ->assertSee('15 Murid');
 
         $this->get(route('murid.index', ['search' => '01']))
             ->assertOk()

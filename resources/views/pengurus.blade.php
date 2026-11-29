@@ -42,10 +42,8 @@
             <div class="founder-photo-card">
 
                 <div class="founder-photo">
-                    <span class="founder-initials">TW</span>
-                    <span class="founder-photo-caption">
-                        {{ __('ui.common.photo_replace') }}
-                    </span>
+                    <img src="{{ asset('assets/images/totti.jpeg') }}"
+                         alt="Totti Wahyu Bathara">
                 </div>
 
                 <div class="founder-photo-info">

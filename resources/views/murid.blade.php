@@ -55,83 +55,43 @@
     <section class="students">
         <div class="container">
 
-            <div class="class-heading">
-                <span class="class-badge">
-                    {{ __('ui.murid.badge', ['count' => $murids->total()]) }}
-                </span>
-            </div>
-
-            <div class="student-grid" id="studentGrid">
-                @foreach ($murids as $data)
-                    <article class="student-card" data-name="{{ strtolower($data->full_name) }}">
-                        <div class="student-avatar">
-                            {{ strtoupper(substr($data->full_name, 0, 1)) }}
+            <div class="class-groups">
+                @foreach ($classGroups as $group)
+                    <section class="class-group" aria-labelledby="class-group-{{ $loop->index }}">
+                        <div class="class-group__head">
+                            <h2 class="class-group__title" id="class-group-{{ $loop->index }}">
+                                {{ $group['name'] ?? __('ui.murid.unassigned') }}
+                            </h2>
                         </div>
 
-                        <h3 class="student-name">
-                            {{ $data->full_name }}
-                        </h3>
+                        @if ($group['students']->isNotEmpty())
+                            <div class="student-grid">
+                                @foreach ($group['students'] as $data)
+                                    <article class="student-card" data-name="{{ strtolower($data->full_name) }}">
+                                        <div class="student-avatar">
+                                            {{ strtoupper(substr($data->full_name, 0, 1)) }}
+                                        </div>
 
-                        <p class="student-class">
-                            @forelse ($data->programs as $program)
-                                {{ __($program->name) }}{{ !$loop->last ? ' · ' : '' }}
-                            @empty
-                                {{ __('ui.murid.not_enrolled') }}
-                            @endforelse
-                        </p>
-                    </article>
+                                        <h3 class="student-name">
+                                            {{ $data->full_name }}
+                                        </h3>
+                                    </article>
+                                @endforeach
+                            </div>
+                        @else
+                            <p class="class-group__empty">
+                                {{ __('ui.murid.empty_class') }}
+                            </p>
+                        @endif
+                    </section>
                 @endforeach
             </div>
 
-            <div class="empty-state" id="emptyState" @if ($murids->isNotEmpty()) hidden @endif>
+            <div class="empty-state" id="emptyState" @if ($total > 0) hidden @endif>
                 @if (request('search'))
                     {{ __('ui.murid.empty_search', ['name' => request('search')]) }}
                 @else
                     {{ __('ui.murid.empty') }}
-                @endif
-            </div>
-
-            <div class="load-more-wrapper">
-                @if ($murids->hasPages())
-                    <nav aria-label="{{ __('ui.murid.pagination_aria') }}" class="murid-pagination">
-                        <span class="murid-pagination__info">
-                            {{ __('ui.common.page_info', ['current' => $murids->currentPage(), 'last' => $murids->lastPage()]) }}
-                        </span>
-
-                        <div class="murid-pagination__links">
-                            @if ($murids->onFirstPage())
-                                <span class="load-more load-more--disabled" aria-disabled="true">
-                                    {{ __('ui.common.previous') }}
-                                </span>
-                            @else
-                                <a class="load-more" href="{{ $murids->previousPageUrl() }}" rel="prev">
-                                    {{ __('ui.common.previous') }}
-                                </a>
-                            @endif
-
-                            @foreach ($murids->getUrlRange(1, $murids->lastPage()) as $page => $url)
-                                @if ($page == $murids->currentPage())
-                                    <span class="load-more load-more--current" aria-current="page">
-                                        {{ $page }}
-                                    </span>
-                                @else
-                                    <a class="load-more" href="{{ $url }}">
-                                        {{ $page }}
-                                    </a>
-                                @endif
-                            @endforeach
-
-                            @if ($murids->hasMorePages())
-                                <a class="load-more" href="{{ $murids->nextPageUrl() }}" rel="next">
-                                    {{ __('ui.common.next') }}
-                                </a>
-                            @else
-                                <span class="load-more load-more--disabled" aria-disabled="true">
-                                    {{ __('ui.common.next') }}
-                                </span>
-                            @endif
-                        </div>
-                    </nav>
                 @endif
             </div>
 

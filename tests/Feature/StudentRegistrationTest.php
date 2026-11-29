@@ -36,12 +36,12 @@ class StudentRegistrationTest extends TestCase
     {
         Student::create([
             'name' => 'Aulia Eky',
-            'class' => 'Karawitan',
+            'class' => 'Karawitan Dasar Tingkat I (A)',
         ]);
 
         $this->get(route('murid.index'))
             ->assertOk()
             ->assertSee('Aulia Eky')
-            ->assertSee('Karawitan');
+            ->assertSee('Karawitan Dasar Tingkat I (A)');
     }
 }
