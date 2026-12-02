@@ -9,7 +9,7 @@
         "php": "^8.3",
         "intervention/image": "^3.0",
         "laravel/framework": "^13.17",
-        "laravel/sanctum": "*",
+        "laravel/sanctum": "^4.4",
         "laravel/tinker": "^3.0"
     },
     "require-dev": {

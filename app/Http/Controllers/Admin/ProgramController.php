@@ -19,7 +19,7 @@ use RuntimeException;
 
 class ProgramController extends Controller
 {
-    private const MAX_PHOTOS = 6;
+    private const MAX_PHOTOS = 5;
 
     private const MAX_PHOTO_SIZE = 10240;
 

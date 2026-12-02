@@ -109,16 +109,36 @@ class AdminProgramDocumentationPhotoTest extends TestCase
     {
         Storage::fake('public');
 
-        $program = Program::create(['name' => 'Program Galeri', 'is_active' => true]);
-        $documentation = $program->documentations()->create(['title' => $program->name]);
+        $program = Program::create([
+            'name' => 'Program Galeri',
+            'is_active' => true,
+        ]);
+
+        $documentation = $program->documentations()->create([
+            'title' => $program->name,
+        ]);
+
+        // Foto pertama menjadi foto utama artikel.
         $documentation->photos()->create([
-            'photo' => UploadedFile::fake()->image('dokumentasi.jpg')->store('event-documentation', 'public'),
+            'photo' => UploadedFile::fake()
+                ->image('foto-utama.jpg')
+                ->store('event-documentation', 'public'),
+            'caption' => 'Foto utama',
+        ]);
+
+        // Foto kedua masuk ke galeri tambahan.
+        $documentation->photos()->create([
+            'photo' => UploadedFile::fake()
+                ->image('dokumentasi.jpg')
+                ->store('event-documentation', 'public'),
             'caption' => 'Momen pentas',
         ]);
 
         $this->get(route('program.detail', ['slug' => $program->slug]))
             ->assertOk()
+            ->assertSee('activity-article__figure--featured')
             ->assertSee('activity-gallery')
+            ->assertSee('Foto utama')
             ->assertSee('Momen pentas')
             ->assertSee('event-documentation', false);
     }

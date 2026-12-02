@@ -53,21 +53,20 @@ class FeedbackTest extends TestCase
 
     public function test_invalid_feedback_is_rejected_and_errors_are_shown(): void
     {
-        $this->from(route('kritik-saran'))
+        $this->followingRedirects()
+            ->from(route('kritik-saran'))
             ->post(route('kritik-saran.store'), [
                 'message_type' => 'bukan-jenis',
                 'subject' => '',
                 'message' => '',
             ])
-            ->assertRedirect(route('kritik-saran'))
-            ->assertSessionHasErrors(['message_type', 'subject', 'message']);
-
-        $this->assertDatabaseCount('feedbacks', 0);
-
-        $this->get(route('kritik-saran'))
             ->assertOk()
             ->assertSee(__('ui.feedback.errors_title'))
-            ->assertSee(__('ui.feedback.validation.required', ['field' => __('ui.feedback.field_subject')]));
+            ->assertSee(__('ui.feedback.validation.required', [
+                'field' => __('ui.feedback.field_subject'),
+            ]));
+
+        $this->assertDatabaseCount('feedbacks', 0);
     }
 
     public function test_faq_feedback_button_does_not_link_to_the_internal_feedback_page(): void

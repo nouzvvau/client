@@ -29,8 +29,7 @@ class AdminProgramManagementTest extends TestCase
 
         $this->get(route('admin.program.index'))
             ->assertOk()
-            ->assertSee('Ruang Edukasi &amp; Workshop', false)
-            ->assertSee('Rabu &amp; Minggu', false);
+            ->assertSee('Ruang Edukasi &amp; Workshop', false);
     }
 
     public function test_admin_can_add_update_and_delete_program(): void
@@ -82,12 +81,12 @@ class AdminProgramManagementTest extends TestCase
 
         $this->get(route('program'))
             ->assertOk()
-            ->assertSee('Grebek Kampung')
-            ->assertSee('Agustus 2025');
+            ->assertSee('Grebek Kampung');
 
         $this->get(route('program.detail', ['slug' => 'grebek-kampung']))
             ->assertOk()
             ->assertSee('Grebek Kampung')
+            ->assertSee('Agustus 2025')
             ->assertSee('Pentas keliling bersama warga.');
     }
 

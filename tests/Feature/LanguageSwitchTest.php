@@ -128,14 +128,13 @@ class LanguageSwitchTest extends TestCase
         $this->get(route('program'))
             ->assertOk()
             ->assertSee('Education Space &amp; Workshop', false)
-            ->assertSee('Structured karawitan classes.')
-            ->assertSee('Wednesday &amp; Sunday', false)
-            ->assertDontSee('Kelas karawitan terstruktur.');
+            ->assertDontSee('Structured karawitan classes.');
 
         $this->get(route('program.detail', ['slug' => 'ruang-edukasi-workshop']))
             ->assertOk()
             ->assertSee('Education Space &amp; Workshop', false)
             ->assertSee('Structured karawitan classes.')
+            ->assertSee('Wednesday &amp; Sunday', false)
             ->assertDontSee('Kelas karawitan terstruktur.');
     }
 
@@ -150,7 +149,7 @@ class LanguageSwitchTest extends TestCase
 
         $this->useEnglish();
 
-        $this->get(route('program'))
+        $this->get(route('program.detail', ['slug' => 'kreteg']))
             ->assertOk()
             ->assertSee('Kreteg')
             ->assertSee('Program kidung dan olah vokal untuk anak.');

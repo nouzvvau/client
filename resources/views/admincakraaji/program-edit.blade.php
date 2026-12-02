@@ -138,7 +138,7 @@
     </div>
 
     @php
-        $maxPhotos = 6;
+        $maxPhotos = 5;
         $photoCount = $documentationPhotos->count();
         $remainingSlots = max($maxPhotos - $photoCount, 0);
 
@@ -259,7 +259,7 @@
 
                 <small style="font-size:11px;color:var(--admin-muted);">
                     Format JPG, JPEG, PNG, atau WEBP.
-                    Maksimal 6 foto per program.
+                    Maksimal 5 foto per program.
                     Ukuran foto asli maksimal 10 MB per foto dan akan otomatis
                     dikompres menjadi WebP maksimal 2 MB per foto.
                     Pilih seluruh foto sekaligus.
@@ -375,7 +375,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!files.length) return;
 
         if (files.length > 6) {
-            alert('Maksimal pilih 6 foto sekaligus.');
+            alert('Maksimal pilih 5 foto sekaligus.');
             input.value = '';
             return;
         }
